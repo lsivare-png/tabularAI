@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Systematic Literature Review Dashboard — Tabular AI for Business Efficiency</title>
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            slate: {
+              950: '#020617',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Chart.js via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Toast Notification Container (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3.5 gap-3">
+        <!-- Brand / Title -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-slate-900 flex items-center justify-center text-white shadow-sm shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold text-slate-900 tracking-tight leading-tight">
+              Systematic Literature Review Dashboard
+            </h1>
+            <p class="text-xs text-slate-500 font-medium">
+              Business Informatics Evidence Synthesis &bull; Verified SLR Dataset
+            </p>
+          </div>
+        </div>
+
+        <!-- Quick Navigation Links -->
+        <nav class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs sm:text-sm font-medium">
+          <a href="#overview" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 transition-colors">Overview</a>
+          <a href="#analytics" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 transition-colors">Analytics</a>
+          <a href="#matrix" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 transition-colors">Literature Matrix</a>
+          <a href="#gaps" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 transition-colors">Research Gaps</a>
+          <a href="#bibliography" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 transition-colors">Bibliography</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+
+    <!-- SECTION 1: RESEARCH QUESTION BANNER & PRISMA KPI CARDS -->
+    <section id="overview" class="space-y-6">
+      <!-- Research Question Hero Card -->
+      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-6 sm:p-8 shadow-lg border border-slate-800">
+        <div class="absolute -right-16 -top-16 w-64 h-64 rounded-full bg-indigo-500/10 blur-3xl pointer-events-none"></div>
+        <div class="absolute -left-16 -bottom-16 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-200 text-xs font-semibold tracking-wide uppercase">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              Research Topic &amp; Question (RQ)
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+              &ldquo;Tabular AI for business efficiency&rdquo;
+            </h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Structured synthesis of peer-reviewed and empirical literature retrieved from <span class="font-semibold text-white">OpenAlex</span>, deduplicated in <span class="font-semibold text-white">Zotero</span>, screened in <span class="font-semibold text-white">Elicit</span>, and analyzed in full text via <span class="font-semibold text-white">NotebookLM</span> &amp; <span class="font-semibold text-white">Paperpal</span>.
+            </p>
+          </div>
+
+          <!-- Metadata Badges -->
+          <div class="flex flex-col gap-2.5 bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-4 text-xs shrink-0 lg:min-w-[300px]">
+            <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-2">
+              <span class="text-slate-400 font-medium">Database Searched</span>
+              <span class="font-semibold text-emerald-300 bg-emerald-500/15 px-2.5 py-0.5 rounded-md border border-emerald-400/20">OpenAlex</span>
+            </div>
+            <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-2">
+              <span class="text-slate-400 font-medium">Boolean Query</span>
+              <span class="font-mono text-indigo-200 bg-indigo-500/15 px-2.5 py-0.5 rounded-md border border-indigo-400/20 text-right">tabular AI for business efficiency</span>
+            </div>
+            <div class="flex items-center justify-between gap-4">
+              <span class="text-slate-400 font-medium">Review Toolchain</span>
+              <span class="font-medium text-slate-200 text-right">Zotero &middot; Elicit &middot; NotebookLM &middot; Paperpal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRISMA Funnel KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <!-- KPI 1 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Stage 1 &middot; Identification</p>
+              <h3 class="text-sm font-semibold text-slate-800 mt-1">Initial Records Retrieved</h3>
+            </div>
+            <span class="p-2 rounded-xl bg-slate-100 text-slate-700">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-4 flex items-baseline justify-between">
+            <span class="text-4xl font-extrabold text-slate-900">30</span>
+            <span class="text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">OpenAlex</span>
+          </div>
+        </div>
+
+        <!-- KPI 2 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Stage 2 &middot; Deduplication</p>
+              <h3 class="text-sm font-semibold text-slate-800 mt-1">Unique Records</h3>
+            </div>
+            <span class="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-4 flex items-baseline justify-between">
+            <span class="text-4xl font-extrabold text-slate-900">28</span>
+            <span class="text-xs font-medium text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">Post-Zotero (93.3%)</span>
+          </div>
+        </div>
+
+        <!-- KPI 3 -->
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/90 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Stage 3 &middot; Screening</p>
+              <h3 class="text-sm font-semibold text-slate-800 mt-1">Screened in Elicit</h3>
+            </div>
+            <span class="p-2 rounded-xl bg-indigo-50 text-indigo-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-4 flex items-baseline justify-between">
+            <span class="text-4xl font-extrabold text-slate-900">12</span>
+            <span class="text-xs font-medium text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-full">42.9% of unique</span>
+          </div>
+        </div>
+
+        <!-- KPI 4 -->
+        <div class="bg-white rounded-2xl p-5 border border-emerald-200 shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between ring-1 ring-emerald-500/10">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-wider text-emerald-600">Stage 4 &middot; Included</p>
+              <h3 class="text-sm font-semibold text-slate-800 mt-1">Full-Text PDFs Analyzed</h3>
+            </div>
+            <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </span>
+          </div>
+          <div class="mt-4 flex items-baseline justify-between">
+            <span class="text-4xl font-extrabold text-emerald-700">4</span>
+            <span class="text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">NotebookLM (13.3% total)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE CHART.JS VISUALIZATIONS -->
+    <section id="analytics" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 tracking-tight">Visual Analytics &amp; PRISMA Screening</h2>
+          <p class="text-sm text-slate-500">Interactive breakdown of publication timeline, study methodologies, and PRISMA selection stages.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Chart A: Publications by Year -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm flex flex-col">
+          <div class="mb-4">
+            <h3 class="text-base font-bold text-slate-900">Publications by Year</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Hover bars to inspect included authors (N = 4)</p>
+          </div>
+          <div class="relative flex-1 min-h-[240px]">
+            <canvas id="yearChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart B: Study Methodology & Sample Distribution -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm flex flex-col">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Methodology &amp; Sample</h3>
+              <p id="doughnutSubtitle" class="text-xs text-slate-500 mt-0.5">Study Methodology Distribution (N = 4)</p>
+            </div>
+            <!-- Interactive View Toggle -->
+            <div class="inline-flex rounded-xl bg-slate-100 p-1 self-start sm:self-auto" role="group" aria-label="Doughnut Chart View Toggle">
+              <button id="btnViewMethodology" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-indigo-700 shadow-sm transition-all">
+                Methodology
+              </button>
+              <button id="btnViewParticipants" type="button" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all">
+                Participants
+              </button>
+            </div>
+          </div>
+          <div class="relative flex-1 min-h-[240px]">
+            <canvas id="methodologyChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart C: PRISMA Screening Funnel -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm flex flex-col">
+          <div class="mb-4">
+            <h3 class="text-base font-bold text-slate-900">PRISMA Screening Funnel</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Record attrition from OpenAlex retrieval to NotebookLM analysis</p>
+          </div>
+          <div class="relative flex-1 min-h-[200px]">
+            <canvas id="prismaChart"></canvas>
+          </div>
+          <!-- Stage Conversion Badges -->
+          <div class="mt-4 pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-center">
+            <div class="bg-slate-50 rounded-lg p-2">
+              <div class="text-[11px] text-slate-500 font-medium">Dedup Rate</div>
+              <div class="text-xs font-bold text-slate-800">93.3% (28/30)</div>
+            </div>
+            <div class="bg-indigo-50/70 rounded-lg p-2">
+              <div class="text-[11px] text-indigo-600 font-medium">Elicit Pass</div>
+              <div class="text-xs font-bold text-indigo-800">42.9% (12/28)</div>
+            </div>
+            <div class="bg-emerald-50/70 rounded-lg p-2">
+              <div class="text-[11px] text-emerald-600 font-medium">Final Included</div>
+              <div class="text-xs font-bold text-emerald-800">33.3% (4/12)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SEARCHABLE & FILTERABLE LITERATURE MATRIX TABLE -->
+    <section id="matrix" class="space-y-4">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 tracking-tight">Structured Literature Matrix</h2>
+          <p class="text-sm text-slate-500">Extracted via Elicit &amp; NotebookLM. Click any row or source button to open its OpenAlex lookup in a new tab.</p>
+        </div>
+        <div class="text-xs font-medium text-slate-600 bg-white border border-slate-200 px-3 py-1.5 rounded-xl shadow-sm self-start md:self-auto">
+          Showing <span id="tableResultCount" class="font-bold text-indigo-700">4</span> of <span class="font-bold text-slate-900">4</span> verified studies
+        </div>
+      </div>
+
+      <!-- Filter & Search Controls -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-sm flex flex-col lg:flex-row gap-3">
+        <!-- Search Input -->
+        <div class="relative flex-1">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search author, year, sample profile, cognitive tests, or quantitative findings..."
+            class="w-full pl-10 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500 transition-all"
+          />
+        </div>
+
+        <!-- Year Filter -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <select id="yearFilter" class="px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+            <option value="All">All Years (2025–2026)</option>
+            <option value="2025">2025 (3 studies)</option>
+            <option value="2026">2026 (1 study)</option>
+          </select>
+
+          <!-- Study Type Filter -->
+          <select id="typeFilter" class="px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-indigo-500/30 focus:border-indigo-500">
+            <option value="All">All Study Types</option>
+            <option value="Experimental / Simulation">Experimental / Simulation</option>
+            <option value="Literature Survey">Literature Survey</option>
+            <option value="Qualitative Interviews">Qualitative Interviews</option>
+            <option value="Quantitative Survey">Quantitative Survey</option>
+          </select>
+
+          <!-- Reset Filters Button -->
+          <button id="resetFiltersBtn" type="button" class="px-4 py-2.5 text-sm font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition-colors">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Responsive Table Wrapper -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[900px]">
+            <thead>
+              <tr class="bg-slate-50 border-b border-slate-200 text-xs font-bold uppercase tracking-wider text-slate-500">
+                <th class="py-3.5 px-4 w-[16%]">Author &amp; Year</th>
+                <th class="py-3.5 px-4 w-[13%]">Study Type</th>
+                <th class="py-3.5 px-4 w-[24%]">Sample Size &amp; Participant Profile</th>
+                <th class="py-3.5 px-4 w-[18%]">Cognitive Tests Used</th>
+                <th class="py-3.5 px-4 w-[19%]">Key Quantitative Finding</th>
+                <th class="py-3.5 px-4 w-[10%] text-right">Source Link</th>
+              </tr>
+            </thead>
+            <tbody id="literatureTableBody" class="divide-y divide-slate-100 text-sm">
+              <!-- Populated dynamically from verified PAPERS_DATA -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Empty State (shown if filters match 0 rows) -->
+        <div id="emptyTableState" class="hidden py-12 px-4 text-center">
+          <p class="text-slate-600 font-semibold">No studies match your current search or filter criteria.</p>
+          <p class="text-xs text-slate-400 mt-1">Try clearing the search input or resetting the dropdown filters.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SYNTHESIS & RESEARCH GAPS -->
+    <section id="gaps" class="space-y-5">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">NotebookLM &amp; Paperpal Synthesis</span>
+          <h2 class="text-xl font-bold text-slate-900 tracking-tight mt-0.5">Identified Research Gaps (3)</h2>
+          <p class="text-sm text-slate-500">Explicit limitations, recommendations, and enterprise evaluation status across the included literature.</p>
+        </div>
+
+        <!-- Interactive Gap Filter Tabs -->
+        <div class="flex flex-wrap gap-1.5 bg-slate-200/70 p-1 rounded-xl self-start md:self-auto" role="tablist">
+          <button data-gap-tab="all" class="gap-tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-indigo-700 shadow-sm transition-all">All Gaps (3)</button>
+          <button data-gap-tab="gap-1" class="gap-tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all">Gap 1</button>
+          <button data-gap-tab="gap-2" class="gap-tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all">Gap 2</button>
+          <button data-gap-tab="gap-3" class="gap-tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all">Gap 3</button>
+        </div>
+      </div>
+
+      <!-- Research Gap Cards Container -->
+      <div id="gapsContainer" class="space-y-6">
+
+        <!-- RESEARCH GAP 1 -->
+        <article data-gap-card="gap-1" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+          <div class="bg-slate-50/80 border-b border-slate-200/80 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold text-sm flex items-center justify-center shrink-0">01</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                Research Gap 1: Standardized Benchmarking and Formal Frameworks for Human-AI Collaboration
+              </h3>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200 shrink-0 self-start sm:self-auto">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              Partially simulated, not standardized or tested in live production
+            </span>
+          </div>
+          <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Subsection A -->
+            <div class="space-y-3">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-700 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-sm bg-indigo-600"></span>
+                Explicit Limitations &amp; Recommendations in the Sources
+              </h4>
+              <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed list-disc pl-5 marker:text-indigo-400">
+                <li>Bolisani et al. state that current chatbot benchmarking relies on experimental benchmarks (e.g., GPQA Diamond, MMLU, MATH) that only provide specific perspectives, and that standard criteria to assess and compare chatbot performance in managerial decision-making contexts are not yet available.</li>
+                <li>They explicitly identify the lack of shared methodologies for evaluating chatbot performance, the subjective nature of assessment criteria which introduces bias, and the replication vulnerability stemming from subjective prompt variations as key limitations.</li>
+                <li>Consequently, they call for future research to establish shared evaluation methodologies, develop robust frameworks for AI-human collaboration, and investigate user guidelines and prompt refinement mechanisms.</li>
+                <li>Soekwanto et al. similarly emphasize that effective utilization requires moving beyond viewing AI as an &ldquo;answering machine&rdquo; toward interactive &ldquo;thinking partners&rdquo; or hybrid operational models, but acknowledge that their findings were limited to perceived quality during live interview sessions rather than standardized, objective performance metrics.</li>
+              </ul>
+            </div>
+            <!-- Subsection B -->
+            <div class="space-y-3 bg-slate-50 rounded-xl p-5 border border-slate-200/70">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-sm bg-emerald-600"></span>
+                Evaluation in Complex Knowledge-Work, IT, or Corporate Environments
+              </h4>
+              <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed list-disc pl-5 marker:text-emerald-500">
+                <li><strong class="text-slate-900">Partially simulated, but not standardized or tested in live production:</strong> Bolisani et al. subjected chatbots to complex corporate tasks—including GE-McKinsey matrix calculations, contact center shift optimization, 152-node network centrality analysis, and Piaggio financial report evaluations. However, they emphasize that these were controlled simulations evaluated via subjective researcher scoring and comparison with legacy tools (e.g., Enginius), rather than standardized testing within enterprise IT workflows.</li>
+                <li>The interventions proposed (formalized prompt-refinement protocols, structured human validation loops, and integration into Business Intelligence [BI] systems) remain untested in live enterprise knowledge-work environments.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- RESEARCH GAP 2 -->
+        <article data-gap-card="gap-2" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+          <div class="bg-slate-50/80 border-b border-slate-200/80 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold text-sm flex items-center justify-center shrink-0">02</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                Research Gap 2: Real-World In-Situ Performance and Generalizability to Technical B2B and Enterprise Domains
+              </h3>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 shrink-0 self-start sm:self-auto">
+              <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+              Untested in live IT/B2B enterprise environments
+            </span>
+          </div>
+          <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Subsection A -->
+            <div class="space-y-3">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-700 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-sm bg-indigo-600"></span>
+                Explicit Limitations &amp; Recommendations in the Sources
+              </h4>
+              <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed list-disc pl-5 marker:text-indigo-400">
+                <li>Soekwanto et al. explicitly note that their study was restricted to a limited interview period evaluating perceived quality without tracking actual downstream business outcomes (such as likes, engagement, or sales conversions). Furthermore, because their sample comprised micro-enterprises concentrated in creative services and F&amp;B (e.g., tattoo studios, nail art, coffee shops), they caution that findings cannot be generalized to highly technical industries or B2B (business-to-business) markets and call for future research in those settings.</li>
+                <li>Mandhani and Tripathi acknowledge that their empirical study was constrained by a small sample of 30 respondents dominated by young adults (83.3% aged 18–22) on social media, emphasizing that continuous research is needed across different, broader business environments.</li>
+                <li>Bolisani et al. explicitly call for expanding experimental evaluations to diverse business cases and examining how AI tools affect organizational culture and employee roles over time.</li>
+              </ul>
+            </div>
+            <!-- Subsection B -->
+            <div class="space-y-3 bg-slate-50 rounded-xl p-5 border border-slate-200/70">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-sm bg-emerald-600"></span>
+                Evaluation in Complex Knowledge-Work, IT, or Corporate Environments
+              </h4>
+              <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed list-disc pl-5 marker:text-emerald-500">
+                <li><strong class="text-slate-900">Untested:</strong> In Soekwanto et al. and Mandhani &amp; Tripathi, the interventions were tested solely on micro-business owners and young consumers managing social media posts or receiving digital ads. They were not tested in IT departments, enterprise B2B sales cycles, or complex knowledge-work organizations.</li>
+                <li>While Bolisani et al. examined strategic corporate documentation (Piaggio &amp; C.) and enterprise-style shift scheduling, the testing was conducted offline by academic researchers rather than by corporate executives or operational staff embedded in real corporate decision-making environments.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- RESEARCH GAP 3 -->
+        <article data-gap-card="gap-3" class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+          <div class="bg-slate-50/80 border-b border-slate-200/80 px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-3">
+              <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-bold text-sm flex items-center justify-center shrink-0">03</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">
+                Research Gap 3: Explainable Dynamic Routing, Regulatory Compliance, and System Integration in Enterprise Architectures
+              </h3>
+            </div>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-800 border border-indigo-200 shrink-0 self-start sm:self-auto">
+              <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+              Limited to algorithmic benchmarks and nascent frameworks
+            </span>
+          </div>
+          <div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Subsection A -->
+            <div class="space-y-3">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-700 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-sm bg-indigo-600"></span>
+                Explicit Limitations &amp; Recommendations in the Sources
+              </h4>
+              <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed list-disc pl-5 marker:text-indigo-400">
+                <li>Joshi highlights that while sparse Mixture of Experts (MoE) architectures provide high scalability and capacity (e.g., GPT-4, Mixtral 8x7B), they suffer from fundamental engineering bottlenecks: routing imbalance, memory fragmentation, and training instability.</li>
+                <li>For future directions, Joshi identifies the necessity of developing dynamic routing algorithms (automatically reassigning inputs as data properties drift), adaptive capacity techniques, decentralized and federated MoE, and hardware-optimized inference acceleration.</li>
+                <li>Critically, in business, finance, and investment economics, Joshi emphasizes that MoE models face major hurdles regarding regulatory compliance and interpretability (routing decisions must be explainable to regulators), continuous expert retraining against shifting economic indicators, and complex orchestration during deployment.</li>
+                <li>Bolisani et al. reinforce this gap from an applied standpoint, recommending future research on integrating generative models with enterprise Business Intelligence (BI) tools and enhancing reliability when processing structured tabular data and heterogeneous file formats.</li>
+              </ul>
+            </div>
+            <!-- Subsection B -->
+            <div class="space-y-3 bg-slate-50 rounded-xl p-5 border border-slate-200/70">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-sm bg-emerald-600"></span>
+                Evaluation in Complex Knowledge-Work, IT, or Corporate Environments
+              </h4>
+              <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed list-disc pl-5 marker:text-emerald-500">
+                <li><strong class="text-slate-900">Limited to algorithmic benchmarks and nascent frameworks:</strong> Joshi notes that specialized architectures have emerged (e.g., TabularGRPO outperforming traditional models on financial tabular data, and Akira AI utilizing MoE for enterprise resource planning [ERP] workflows).</li>
+                <li>However, Joshi acknowledges that these systems remain largely constrained by deployment complexity and regulatory opacity. Dynamic routing with guaranteed regulatory explainability has not been validated or standardized in live corporate governance, regulated banking, or enterprise IT decision-making systems.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 5: COLLAPSIBLE APA 7TH BIBLIOGRAPHY -->
+    <section id="bibliography" class="pb-12">
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden">
+        <!-- Accordion Header -->
+        <button
+          id="bibToggleBtn"
+          type="button"
+          aria-expanded="false"
+          class="w-full px-6 py-4 flex items-center justify-between gap-4 bg-slate-50/80 hover:bg-slate-100/80 transition-colors text-left"
+        >
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center shrink-0">
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-base sm:text-lg font-bold text-slate-900">APA 7th Bibliography</h2>
+              <p class="text-xs text-slate-500">4 verified included studies &middot; Click to expand or collapse</p>
+            </div>
+          </div>
+          <svg id="bibChevron" xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-slate-500 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Collapsible Body -->
+        <div id="bibContent" class="hidden border-t border-slate-200/80 p-6 space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-indigo-50/60 border border-indigo-100 rounded-xl p-4">
+            <p class="text-xs text-indigo-900 leading-relaxed">
+              <strong class="font-semibold">Zero-Hallucination Integrity Note:</strong> Author initials, full article titles, journal venues, and DOIs are intentionally marked as pending because they were not supplied in the verified SLR dataset. Populate them directly in the <code class="bg-white px-1.5 py-0.5 rounded border border-indigo-200 text-indigo-700 font-mono">PAPERS_DATA</code> array in the script.
+            </p>
+            <button
+              id="copyBibBtn"
+              type="button"
+              class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition-colors shrink-0"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              Copy References
+            </button>
+          </div>
+
+          <!-- APA 7th Hanging-Indent Reference List -->
+          <div id="apaReferenceList" class="space-y-3 text-sm text-slate-800 leading-relaxed">
+            <!-- Populated dynamically in alphabetical order -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <p>Systematic Literature Review Dashboard &bull; Topic: <span class="font-semibold text-slate-700">Tabular AI for business efficiency</span></p>
+      <p>Data Sources: OpenAlex, Zotero, Elicit, NotebookLM, Paperpal</p>
+    </div>
+  </footer>
+
+  <!-- Dashboard Application Logic -->
+  <script>
+    /**
+     * =========================================================================
+     * VERIFIED SLR DATASET (Zero Hallucination)
+     * =========================================================================
+     * To add verified DOIs, titles, or venues later, replace `null` in `doi`
+     * with the full DOI URL (e.g., "https://doi.org/10.xxxx/xxxxx").
+     */
+    const PAPERS_DATA = [
+      {
+        id: 'bolisani-2025',
+        authors: 'Bolisani, De Pretto, & Nakash',
+        year: 2025,
+        studyType: 'Experimental / Simulation',
+        participantCategory: 'Non-Human / Literature & AI Benchmarks',
+        sampleProfile:
+          'No human subject cohorts (e.g., drivers or shift workers). Evaluated AI chatbot performance across 210+ experiments and ~900 prompts simulating five business tasks (including contact center shift scheduling rules and an author-evaluated sample of 99 comments).',
+        cognitiveTests:
+          'None (evaluated models using AI benchmarks such as GPQA Diamond, MMLU, and MATH, alongside business tools like Enginius and expert analyst comparisons).',
+        keyFinding:
+          '100% accuracy achieved by ChatGPT on PDF/Word formats when calculating GE-McKinsey coordinates; analyzed a dataset of 4,225 Instagram comments; evaluated centrality metrics across a 152-node network.',
+        // Paste verified DOI URL below when available (e.g., "https://doi.org/...")
+        doi: null,
+        openAlexQuery: 'Bolisani De Pretto Nakash 2025',
+      },
+      {
+        id: 'joshi-2025',
+        authors: 'Joshi',
+        year: 2025,
+        studyType: 'Literature Survey',
+        participantCategory: 'Non-Human / Literature & AI Benchmarks',
+        sampleProfile:
+          'N/A (Structured literature survey synthesizing 50 recent articles on Mixture of Experts [MoE] architectures; no human participants).',
+        cognitiveTests: 'None.',
+        keyFinding:
+          'Synthesized secondary metrics, including a 17% accuracy improvement in GDP forecasting, a 65× parameter reduction in macroeconomic modeling, and TabularGRPO outperforming XGBoost by 6% on financial tabular data.',
+        // Paste verified DOI URL below when available
+        doi: null,
+        openAlexQuery: 'Joshi 2025 Mixture of Experts',
+      },
+      {
+        id: 'soekwanto-2025',
+        authors: 'Soekwanto, Lindawati, & Handayani',
+        year: 2025,
+        studyType: 'Qualitative Interviews',
+        participantCategory: 'Human Participants',
+        sampleProfile:
+          '9 micro-enterprise owners/managers in Indonesia across sectors including F&B, fashion, beauty, nail art, tattooing, and digital marketing.',
+        cognitiveTests:
+          'None (conducted qualitative semi-structured interviews, prompt template evaluations of 10 content ideas, and MAXQDA thematic coding).',
+        keyFinding:
+          '7 out of 9 participants (77.8%) preferred ChatGPT over Gemini for final creative execution and natural copywriting.',
+        // Paste verified DOI URL below when available
+        doi: null,
+        openAlexQuery: 'Soekwanto Lindawati Handayani 2025',
+      },
+      {
+        id: 'mandhani-2026',
+        authors: 'Mandhani & Tripathi',
+        year: 2026,
+        studyType: 'Quantitative Survey',
+        participantCategory: 'Human Participants',
+        sampleProfile:
+          '30 respondents (consumers, students, and professionals exposed to digital marketing; 83.3% aged 18–22, 10% aged 23–30).',
+        cognitiveTests:
+          'None (administered a structured Google Forms questionnaire with Likert-scale perceptual questions).',
+        keyFinding:
+          '70% (and 18/30 in tabular breakdown) purchased products after seeing personalized ads; 73.3% clicked on personalized ads; 80% use social media multiple times daily.',
+        // Paste verified DOI URL below when available
+        doi: null,
+        openAlexQuery: 'Mandhani Tripathi 2026',
+      },
+    ];
+
+    /**
+     * Helper: Build target URL for a paper (DOI if verified, else OpenAlex lookup)
+     */
+    function getPaperLink(paper) {
+      if (paper.doi) {
+        return paper.doi;
+      }
+      return `https://openalex.org/works?search=${encodeURIComponent(paper.openAlexQuery)}`;
+    }
+
+    /**
+     * Helper: Show non-blocking toast notification
+     */
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const bgClass = type === 'success' ? 'bg-slate-900 text-white' : 'bg-rose-600 text-white';
+      toast.className = `${bgClass} px-4 py-2.5 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 pointer-events-auto transition-all duration-300 opacity-0 translate-y-2`;
+      toast.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${type === 'success' ? 'bg-emerald-400' : 'bg-white'}"></span>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
+      });
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+
+    /**
+     * =========================================================================
+     * 1. CHART.JS VISUALIZATIONS
+     * =========================================================================
+     */
+    let methodologyChartInstance = null;
+
+    function initCharts() {
+      try {
+        Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+        Chart.defaults.color = '#475569';
+
+        // (a) Publications by Year — Bar Chart
+        const yearCtx = document.getElementById('yearChart').getContext('2d');
+        const yearAuthors = {
+          '2025': [
+            '• Bolisani, De Pretto, & Nakash (2025)',
+            '• Joshi (2025)',
+            '• Soekwanto, Lindawati, & Handayani (2025)',
+          ],
+          '2026': ['• Mandhani & Tripathi (2026)'],
+        };
+
+        new Chart(yearCtx, {
+          type: 'bar',
+          data: {
+            labels: ['2025', '2026'],
+            datasets: [
+              {
+                label: 'Included Studies',
+                data: [3, 1],
+                backgroundColor: ['#4f46e5', '#10b981'],
+                hoverBackgroundColor: ['#4338ca', '#059669'],
+                borderRadius: 10,
+                barThickness: 56,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#0f172a',
+                padding: 12,
+                cornerRadius: 10,
+                titleFont: { size: 13, weight: 'bold' },
+                bodyFont: { size: 12 },
+                callbacks: {
+                  title: (items) => `Publication Year: ${items[0].label}`,
+                  label: (item) => ` Studies: ${item.raw}`,
+                  afterBody: (items) => {
+                    const yr = items[0].label;
+                    return ['', 'Verified Studies:', ...(yearAuthors[yr] || [])];
+                  },
+                },
+              },
+            },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 4,
+                ticks: { stepSize: 1, precision: 0 },
+                grid: { color: '#f1f5f9' },
+              },
+              x: {
+                grid: { display: false },
+                ticks: { font: { weight: '600' } },
+              },
+            },
+          },
+        });
+
+        // (b) Study Methodology & Participant Profile — Doughnut Chart
+        const methCtx = document.getElementById('methodologyChart').getContext('2d');
+        const doughnutConfigs = {
+          methodology: {
+            subtitle: 'Study Methodology Distribution (N = 4)',
+            labels: [
+              'Experimental / Simulation (AI Benchmarks)',
+              'Structured Literature Survey',
+              'Qualitative Interviews & Thematic Coding',
+              'Quantitative Questionnaire Survey',
+            ],
+            data: [1, 1, 1, 1],
+            colors: ['#4f46e5', '#0f172a', '#10b981', '#6366f1'],
+            details: [
+              'Bolisani, De Pretto, & Nakash (2025)',
+              'Joshi (2025)',
+              'Soekwanto, Lindawati, & Handayani (2025)',
+              'Mandhani & Tripathi (2026)',
+            ],
+          },
+          participants: {
+            subtitle: 'Participant Profile Distribution (N = 4)',
+            labels: [
+              'Non-Human / Literature & AI Benchmarks',
+              'Human Participants (n=9 & n=30)',
+            ],
+            data: [2, 2],
+            colors: ['#334155', '#10b981'],
+            details: [
+              'Bolisani et al. (2025); Joshi (2025)',
+              'Soekwanto et al. (n=9); Mandhani & Tripathi (n=30)',
+            ],
+          },
+        };
+
+        let currentDoughnutView = 'methodology';
+
+        function renderDoughnut(viewKey) {
+          const cfg = doughnutConfigs[viewKey];
+          document.getElementById('doughnutSubtitle').textContent = cfg.subtitle;
+
+          if (methodologyChartInstance) {
+            methodologyChartInstance.destroy();
+          }
+
+          methodologyChartInstance = new Chart(methCtx, {
+            type: 'doughnut',
+            data: {
+              labels: cfg.labels,
+              datasets: [
+                {
+                  data: cfg.data,
+                  backgroundColor: cfg.colors,
+                  borderWidth: 2,
+                  borderColor: '#ffffff',
+                  hoverOffset: 6,
+                },
+              ],
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '62%',
+              plugins: {
+                legend: {
+                  position: 'bottom',
+                  labels: {
+                    boxWidth: 10,
+                    usePointStyle: true,
+                    pointStyle: 'circle',
+                    padding: 12,
+                    font: { size: 11 },
+                  },
+                },
+                tooltip: {
+                  backgroundColor: '#0f172a',
+                  padding: 12,
+                  cornerRadius: 10,
+                  callbacks: {
+                    label: (ctx) => ` ${ctx.raw} of 4 studies (${((ctx.raw / 4) * 100).toFixed(0)}%)`,
+                    afterLabel: (ctx) => ` ${cfg.details[ctx.dataIndex]}`,
+                  },
+                },
+              },
+            },
+          });
+        }
+
+        renderDoughnut('methodology');
+
+        // Toggle buttons for Doughnut chart
+        const btnMeth = document.getElementById('btnViewMethodology');
+        const btnPart = document.getElementById('btnViewParticipants');
+
+        btnMeth.addEventListener('click', () => {
+          if (currentDoughnutView === 'methodology') return;
+          currentDoughnutView = 'methodology';
+          btnMeth.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-indigo-700 shadow-sm transition-all';
+          btnPart.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+          renderDoughnut('methodology');
+        });
+
+        btnPart.addEventListener('click', () => {
+          if (currentDoughnutView === 'participants') return;
+          currentDoughnutView = 'participants';
+          btnPart.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg bg-white text-indigo-700 shadow-sm transition-all';
+          btnMeth.className = 'px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+          renderDoughnut('participants');
+        });
+
+        // (c) PRISMA Screening Funnel — Horizontal Bar Chart
+        const prismaCtx = document.getElementById('prismaChart').getContext('2d');
+        new Chart(prismaCtx, {
+          type: 'bar',
+          data: {
+            labels: [
+              '1. OpenAlex Retrieved',
+              '2. Post-Zotero Unique',
+              '3. Screened in Elicit',
+              '4. NotebookLM Full-Text',
+            ],
+            datasets: [
+              {
+                label: 'Records',
+                data: [30, 28, 12, 4],
+                backgroundColor: ['#334155', '#4f46e5', '#6366f1', '#10b981'],
+                borderRadius: 8,
+                barThickness: 26,
+              },
+            ],
+          },
+          options: {
+            indexAxis: 'y',
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: '#0f172a',
+                padding: 12,
+                cornerRadius: 10,
+                callbacks: {
+                  label: (ctx) => {
+                    const pct = ((ctx.raw / 30) * 100).toFixed(1);
+                    return ` ${ctx.raw} records (${pct}% of initial 30)`;
+                  },
+                },
+              },
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                max: 32,
+                grid: { color: '#f1f5f9' },
+                ticks: { stepSize: 10 },
+              },
+              y: {
+                grid: { display: false },
+                ticks: { font: { size: 11, weight: '600' } },
+              },
+            },
+          },
+        });
+      } catch (error) {
+        console.error('Chart initialization error:', error);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 2. SEARCHABLE & FILTERABLE LITERATURE MATRIX TABLE
+     * =========================================================================
+     */
+    function getBadgeStyle(studyType) {
+      switch (studyType) {
+        case 'Experimental / Simulation':
+          return 'bg-indigo-50 text-indigo-700 border-indigo-200';
+        case 'Literature Survey':
+          return 'bg-slate-100 text-slate-700 border-slate-300';
+        case 'Qualitative Interviews':
+          return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        case 'Quantitative Survey':
+          return 'bg-violet-50 text-violet-700 border-violet-200';
+        default:
+          return 'bg-slate-100 text-slate-700 border-slate-200';
+      }
+    }
+
+    function renderLiteratureTable() {
+      const searchVal = document.getElementById('searchInput').value.trim().toLowerCase();
+      const yearVal = document.getElementById('yearFilter').value;
+      const typeVal = document.getElementById('typeFilter').value;
+
+      const filtered = PAPERS_DATA.filter((p) => {
+        const matchesYear = yearVal === 'All' || String(p.year) === yearVal;
+        const matchesType = typeVal === 'All' || p.studyType === typeVal;
+        const searchableText = [
+          p.authors,
+          String(p.year),
+          p.studyType,
+          p.sampleProfile,
+          p.cognitiveTests,
+          p.keyFinding,
+        ]
+          .join(' ')
+          .toLowerCase();
+        const matchesSearch = !searchVal || searchableText.includes(searchVal);
+        return matchesYear && matchesType && matchesSearch;
+      });
+
+      const tbody = document.getElementById('literatureTableBody');
+      const emptyState = document.getElementById('emptyTableState');
+      document.getElementById('tableResultCount').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      tbody.innerHTML = filtered
+        .map((paper) => {
+          const linkUrl = getPaperLink(paper);
+          const linkBadgeText = paper.doi ? 'Open DOI' : 'DOI Pending · OpenAlex Lookup';
+          return `
+            <tr
+              class="hover:bg-indigo-50/40 transition-colors cursor-pointer group align-top"
+              onclick="window.open('${linkUrl}', '_blank', 'noopener,noreferrer')"
+              title="Click to open source lookup in a new tab"
+            >
+              <td class="py-4 px-4">
+                <div class="font-bold text-slate-900 group-hover:text-indigo-700 transition-colors">
+                  ${paper.authors}
+                </div>
+                <div class="text-xs font-semibold text-slate-500 mt-0.5">(${paper.year})</div>
+              </td>
+              <td class="py-4 px-4">
+                <span class="inline-block px-2.5 py-1 rounded-lg text-xs font-semibold border ${getBadgeStyle(paper.studyType)}">
+                  ${paper.studyType}
+                </span>
+              </td>
+              <td class="py-4 px-4 text-slate-700 leading-relaxed text-xs sm:text-sm">
+                ${paper.sampleProfile}
+              </td>
+              <td class="py-4 px-4 text-slate-700 leading-relaxed text-xs sm:text-sm">
+                ${paper.cognitiveTests}
+              </td>
+              <td class="py-4 px-4 text-slate-800 font-medium leading-relaxed text-xs sm:text-sm">
+                ${paper.keyFinding}
+              </td>
+              <td class="py-4 px-4 text-right" onclick="event.stopPropagation()">
+                <a
+                  href="${linkUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-indigo-600 text-slate-700 hover:text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                >
+                  <span>${linkBadgeText}</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                  </svg>
+                </a>
+              </td>
+            </tr>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * =========================================================================
+     * 3. RESEARCH GAPS INTERACTIVE TABS
+     * =========================================================================
+     */
+    function initGapTabs() {
+      const tabBtns = document.querySelectorAll('.gap-tab-btn');
+      const gapCards = document.querySelectorAll('[data-gap-card]');
+
+      tabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-gap-tab');
+
+          // Update active tab styling
+          tabBtns.forEach((b) => {
+            b.className = 'gap-tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg text-slate-600 hover:text-slate-900 transition-all';
+          });
+          btn.className = 'gap-tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg bg-white text-indigo-700 shadow-sm transition-all';
+
+          // Show/hide cards
+          gapCards.forEach((card) => {
+            const cardId = card.getAttribute('data-gap-card');
+            if (target === 'all' || cardId === target) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 4. COLLAPSIBLE APA 7TH BIBLIOGRAPHY & CLIPBOARD COPY
+     * =========================================================================
+     */
+    function initBibliography() {
+      // Sort strictly alphabetically by first author surname
+      const sortedPapers = [...PAPERS_DATA].sort((a, b) => a.authors.localeCompare(b.authors));
+      const listContainer = document.getElementById('apaReferenceList');
+
+      const plainTextRefs = [];
+
+      listContainer.innerHTML = sortedPapers
+        .map((p) => {
+          const doiText = p.doi ? p.doi : '[DOI pending]';
+          const plain = `${p.authors}. (${p.year}). [Article title and publication venue not provided in verified SLR dataset]. ${doiText}`;
+          plainTextRefs.push(plain);
+
+          // APA 7th hanging indent: pl-8 -indent-8
+          return `
+            <p class="pl-8 -indent-8 text-slate-800">
+              ${p.authors}. (${p.year}). <em class="text-slate-600">[Article title and publication venue not provided in verified SLR dataset]</em>. <span class="text-indigo-700 font-medium">${doiText}</span>
+            </p>
+          `;
+        })
+        .join('');
+
+      // Accordion toggle
+      const toggleBtn = document.getElementById('bibToggleBtn');
+      const content = document.getElementById('bibContent');
+      const chevron = document.getElementById('bibChevron');
+
+      toggleBtn.addEventListener('click', () => {
+        const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+        toggleBtn.setAttribute('aria-expanded', String(!isExpanded));
+        content.classList.toggle('hidden');
+        chevron.classList.toggle('rotate-180');
+      });
+
+      // Copy References button (uses document.execCommand('copy') for iframe compatibility)
+      const copyBtn = document.getElementById('copyBibBtn');
+      copyBtn.addEventListener('click', () => {
+        try {
+          const textarea = document.createElement('textarea');
+          textarea.value = plainTextRefs.join('\n\n');
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          const copied = document.execCommand('copy');
+          document.body.removeChild(textarea);
+
+          if (copied) {
+            showToast('APA 7th references copied to clipboard.');
+          } else {
+            showToast('Unable to copy automatically. Please select and copy manually.', 'error');
+          }
+        } catch (err) {
+          console.error('Copy failed:', err);
+          showToast('Copy failed. Please select and copy manually.', 'error');
+        }
+      });
+    }
+
+    /**
+     * =========================================================================
+     * INITIALIZE DASHBOARD ON DOM READY
+     * =========================================================================
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+      initCharts();
+      renderLiteratureTable();
+      initGapTabs();
+      initBibliography();
+
+      // Bind Table Filter Listeners
+      document.getElementById('searchInput').addEventListener('input', renderLiteratureTable);
+      document.getElementById('yearFilter').addEventListener('change', renderLiteratureTable);
+      document.getElementById('typeFilter').addEventListener('change', renderLiteratureTable);
+      document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+        document.getElementById('searchInput').value = '';
+        document.getElementById('yearFilter').value = 'All';
+        document.getElementById('typeFilter').value = 'All';
+        renderLiteratureTable();
+      });
+    });
+  </script>
+</body>
+</html>
